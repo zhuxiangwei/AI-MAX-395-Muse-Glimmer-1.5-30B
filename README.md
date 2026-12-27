@@ -46,7 +46,7 @@ AMD Ryzen AI Max+ 395（Strix Halo）128 GB 统一内存推理机上的 **Muse-G
 | 目录 | `~/models/strata/muse-glimmer-1.5-30b/`（Q8_0 在役 + BF16 备用 + DFlash2 + mmproj-BF16）；tokenizer 同目录 `glimmer-tokenizer/` |
 | run config | `~/.config/strata/runs/strata-glimmer-q8.json`（真源在推理机） |
 
-- run config 关键字段：`model_name = muse-glimmer-1.5-30b-q8`、`drafting` DFlash-2、`effort = xhigh`、`sampling` 如上。
+- run config 关键字段：`model_name = muse-glimmer-1.5-30b-q8`、`drafting` DFlash-2、`reasoning_effort = xhigh`、`sampling` 如上。
 - ⚠️ **不要在 prefill 中途 kill 服务**：GPU/KFD 状态搞脏后只能整机重启。
 - ⚠️ 各 strata unit 的 enabled/active 状态不固定，由 `qie_ai` 切换决定，同一时刻最多一个 enabled。
 
