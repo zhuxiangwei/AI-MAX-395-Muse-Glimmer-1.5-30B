@@ -1,0 +1,21 @@
+[Unit]
+Description=Strata server (Muse-Glimmer 1.5 30B Q8_0 @ 512k, DFlash-2 + Vision)
+Conflicts=strata-inkling.service strata-mistral.service strata-hy4.service strata-qwen4.service
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/user/.config/strata/runs
+Environment=LD_LIBRARY_PATH=/opt/rocm/lib:/opt/rocm/core-7.14/lib
+ExecStartPre=/bin/bash /home/user/scripts/rocm-wait-devices.sh 90
+ExecStartPre=-/bin/bash -c 'p=$(ss -ltnp 2>/dev/null | grep ":8080" | grep -oE "pid=[0-9]+" | cut -d= -f2 | head -1); [ -n "$p" ] && kill $p && sleep 4 || true'
+ExecStart=/home/user/scripts/strata-serve.sh --engine strata --config /home/user/.config/strata/runs/strata-glimmer-q8.json --host 0.0.0.0 --port 8080
+Restart=on-failure
+RestartSec=15
+StandardOutput=append:/home/user/logs/strata/run-glimmer.log
+StandardError=append:/home/user/logs/strata/run-glimmer.log
+
+[Install]
+WantedBy=default.target
